@@ -1,0 +1,505 @@
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:'DM Mono',monospace,sans-serif}
+
+.ribbon{
+  background:#030508;
+  border-bottom:0.5px solid rgba(255,255,255,0.1);
+  border-radius:12px 12px 0 0;
+  padding:0 16px;
+  height:28px;
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:8px;
+}
+.ribbon-left{display:flex;align-items:center;gap:16px}
+.ribbon-right{display:flex;align-items:center;gap:16px}
+.ribbon-div{width:1px;height:14px;background:rgba(255,255,255,0.1)}
+
+.tz-item{display:flex;align-items:center;gap:5px;font-size:10px}
+.tz-city{color:#5a6a7e;letter-spacing:.06em;font-weight:500}
+.tz-time{color:#c8d4e8;font-weight:600;font-family:'DM Mono',monospace;letter-spacing:.04em;min-width:44px}
+.tz-time.open{color:#20DC82}
+.tz-time.closed{color:#5a6a7e}
+
+.fx-item{display:flex;align-items:center;gap:5px;font-size:10px}
+.fx-pair{color:#5a6a7e;letter-spacing:.06em;font-weight:500}
+.fx-rate{color:#c8d4e8;font-weight:600;font-family:'DM Mono',monospace}
+.fx-chg{font-size:9px;font-weight:600}
+.fx-up{color:#20DC82}.fx-dn{color:#FF4646}
+
+.pulse-dot{
+  width:5px;height:5px;border-radius:50%;
+  flex-shrink:0;
+}
+.pulse-green{background:#20DC82;animation:gp 2.4s ease-in-out infinite}
+.pulse-amber{background:#FAB428;animation:gp 2.4s ease-in-out infinite .4s}
+@keyframes gp{0%,100%{opacity:1;transform:scale(1)}50%{opacity:.35;transform:scale(.7)}}
+
+.mer{background:#06080e;border-radius:0 0 12px 12px;padding:12px}
+
+.topbar{display:flex;align-items:center;justify-content:space-between;border-bottom:0.5px solid rgba(255,255,255,0.07);padding-bottom:10px;margin-bottom:12px;flex-wrap:wrap;gap:8px}
+.logo{line-height:1}
+.logo-main{font-size:15px;font-weight:700;letter-spacing:.1em;color:#fff}
+.logo-main em{color:#E2622A;font-style:normal}
+.logo-tag{font-size:8px;letter-spacing:.16em;color:#5a6a7e;text-transform:uppercase;margin-top:2px}
+.tpills{display:flex;gap:5px;flex-wrap:wrap}
+.tp{font-size:10px;padding:3px 10px;border-radius:20px;border:0.5px solid rgba(255,255,255,0.1);color:#5a6a7e}
+.tp.live{border-color:rgba(32,220,130,0.5);color:#20DC82}
+.tp.danger{border-color:rgba(255,70,70,0.5);color:#FF4646;animation:gp 1.2s infinite}
+.tp.action{border-color:rgba(226,98,42,0.4);color:#E2622A;cursor:pointer}
+
+.r1{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.95fr) minmax(0,.95fr);gap:10px;margin-bottom:10px}
+.r2{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin-bottom:10px}
+.r3{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:10px;margin-bottom:12px}
+.r4{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin-bottom:10px}
+.r5{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin-bottom:12px}
+
+.card{border-radius:11px;padding:12px 14px;border:0.5px solid rgba(255,255,255,0.07);background:rgba(255,255,255,0.025)}
+.card.hero{border-color:rgba(226,98,42,0.35);background:rgba(226,98,42,0.05)}
+.card.teal{border-color:rgba(32,220,130,0.22);background:rgba(32,220,130,0.03)}
+.card.amber{border-color:rgba(250,180,40,0.25);background:rgba(250,180,40,0.04)}
+.card.blue{border-color:rgba(80,160,255,0.22);background:rgba(80,160,255,0.035)}
+.card.purple{border-color:rgba(150,120,255,0.25);background:rgba(150,120,255,0.04)}
+.card.danger{border-color:rgba(255,70,70,0.3);background:rgba(255,70,70,0.04)}
+
+.cl{font-size:9px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;margin-bottom:8px;display:flex;align-items:center;justify-content:space-between}
+.cl.orange{color:#E2622A}.cl.green{color:#20DC82}.cl.amber{color:#FAB428}
+.cl.blue{color:#50A0FF}.cl.purple{color:#9678FF}.cl.red{color:#FF4646}.cl.gray{color:#5a6a7e}
+
+.ldot{width:5px;height:5px;border-radius:50%;background:#20DC82;animation:gp 1.8s infinite}
+.ldot.r{background:#FF4646}
+
+.gauge-wrap{display:flex;align-items:center;gap:12px;margin:6px 0 10px}
+.g-num{font-size:32px;font-weight:700;color:#FF4646;line-height:1}
+.g-sub{font-size:9px;color:#5a6a7e;margin-top:2px}
+.g-right{flex:1}
+.g-bar{height:7px;background:rgba(255,255,255,0.07);border-radius:99px;overflow:hidden;position:relative;margin-bottom:3px}
+.g-fill{height:100%;border-radius:99px;background:linear-gradient(90deg,#20DC82 0%,#FAB428 55%,#FF4646 85%)}
+.g-tick{position:absolute;top:0;bottom:0;width:1.5px;background:rgba(255,255,255,0.25)}
+.g-labels{display:flex;justify-content:space-between;font-size:8px;color:#5a6a7e}
+.regime{display:inline-block;font-size:9px;font-weight:700;padding:3px 10px;border-radius:20px;letter-spacing:.06em;background:rgba(255,70,70,0.15);border:0.5px solid rgba(255,70,70,0.4);color:#FF4646;margin-top:4px}
+
+.sr{display:flex;justify-content:space-between;align-items:center;padding:4px 0;border-bottom:0.5px solid rgba(255,255,255,0.05)}
+.sr:last-child{border:none}
+.sn{font-size:10px;color:#5a6a7e}
+.sv{font-size:10px;font-weight:600}
+.up{color:#20DC82}.dn{color:#FF4646}.wu{color:#FAB428}
+
+.hero-num{font-size:24px;font-weight:700;color:#fff;line-height:1}
+.hero-sub{font-size:10px;color:#5a6a7e;margin-top:3px}
+.hero-chg{font-size:12px;font-weight:600;margin-top:4px}
+
+.mini-bars{display:flex;align-items:flex-end;gap:2px;height:30px;margin-top:8px}
+.mb{border-radius:2px 2px 0 0;flex:1}
+
+.hedge-row{display:flex;align-items:center;gap:7px;margin-bottom:6px}
+.hl{font-size:9px;color:#5a6a7e;width:74px;flex-shrink:0}
+.ht{flex:1;height:5px;background:rgba(255,255,255,0.07);border-radius:99px;overflow:hidden}
+.hf{height:100%;border-radius:99px}
+.hp{font-size:10px;font-weight:600;color:#fff;min-width:24px;text-align:right}
+
+.action-box{background:rgba(226,98,42,0.08);border-radius:7px;padding:7px 9px;border:0.5px solid rgba(226,98,42,0.22);margin-top:8px}
+.action-lbl{font-size:9px;font-weight:700;color:#E2622A;margin-bottom:2px}
+.action-txt{font-size:10px;color:#8899aa}
+
+.alert-item{display:flex;gap:7px;padding:5px 0;border-bottom:0.5px solid rgba(255,255,255,0.05)}
+.alert-item:last-child{border:none}
+.adot{width:5px;height:5px;border-radius:50%;flex-shrink:0;margin-top:4px}
+.at{font-size:10px;color:#8899aa;line-height:1.5}
+.at strong{color:#dde4f0;display:block;font-weight:600;font-size:11px}
+
+.wi-in{display:flex;gap:5px;margin-bottom:8px}
+.wi-in input{flex:1;font-size:10px;padding:5px 8px;border-radius:6px;border:0.5px solid rgba(150,120,255,0.3);background:rgba(255,255,255,0.04);color:#dde4f0;font-family:monospace}
+.wi-run{font-size:10px;padding:5px 12px;border-radius:6px;border:0.5px solid rgba(150,120,255,0.5);background:rgba(150,120,255,0.15);color:#9678FF;cursor:pointer;font-weight:700}
+.wi-g{display:grid;grid-template-columns:1fr 1fr;gap:5px}
+.wi-t{background:rgba(255,255,255,0.04);border-radius:6px;padding:7px 9px}
+.wi-v{font-size:13px;font-weight:700;color:#fff}
+.wi-l{font-size:9px;color:#5a6a7e;margin-top:1px}
+
+.fwd-row{display:flex;justify-content:space-between;align-items:center;padding:5px 0;border-bottom:0.5px solid rgba(255,255,255,0.05)}
+.fwd-row:last-child{border:none}
+.fn{font-size:10px;color:#5a6a7e}
+.fv{font-size:10px;font-weight:600}
+
+.modal-overlay{background:rgba(0,0,0,0.65);border-radius:10px;padding:14px;display:flex;align-items:center;justify-content:center;min-height:180px}
+.modal{background:#0c1220;border:0.5px solid rgba(226,98,42,0.5);border-radius:12px;padding:16px;width:100%;max-width:500px}
+.mhdr{display:flex;align-items:flex-start;justify-content:space-between;margin-bottom:12px}
+.mtitle{font-size:13px;font-weight:700;color:#f0f4ff}
+.mx{font-size:13px;color:#5a6a7e;cursor:pointer;margin-left:8px;flex-shrink:0}
+.mbadge{font-size:9px;padding:2px 8px;border-radius:20px;background:rgba(255,70,70,0.15);color:#FF4646;border:0.5px solid rgba(255,70,70,0.4);font-weight:700;letter-spacing:.06em;margin-top:4px;display:inline-block}
+.mg{display:grid;grid-template-columns:repeat(3,1fr);gap:7px;margin-bottom:12px}
+.mt{background:rgba(255,255,255,0.04);border-radius:7px;padding:9px 10px}
+.mv{font-size:14px;font-weight:700;color:#fff}
+.ml{font-size:9px;color:#5a6a7e;margin-top:2px}
+.mbar-wrap{margin-bottom:7px}
+.mbar-lbl{display:flex;justify-content:space-between;font-size:9px;color:#5a6a7e;margin-bottom:3px}
+.mbar-track{height:5px;background:rgba(255,255,255,0.07);border-radius:99px;overflow:hidden}
+.mbar-fill{height:100%;border-radius:99px}
+.mbtns{display:flex;gap:6px;margin-top:12px}
+.mbtn{flex:1;font-size:11px;padding:8px;border-radius:7px;border:0.5px solid rgba(255,255,255,0.12);background:transparent;color:#8899aa;cursor:pointer;text-align:center;font-weight:600}
+.mbtn.primary{background:rgba(226,98,42,0.18);border-color:rgba(226,98,42,0.55);color:#E2622A}
+.mbtn.sec{background:rgba(32,220,130,0.1);border-color:rgba(32,220,130,0.4);color:#20DC82}
+
+.src-badge{font-size:9px;padding:1px 7px;border-radius:4px;font-weight:600;border:0.5px solid}
+.free{background:rgba(32,220,130,0.1);color:#20DC82;border-color:rgba(32,220,130,0.25)}
+.paid{background:rgba(250,180,40,0.08);color:#FAB428;border-color:rgba(250,180,40,0.25)}
+</style>
+
+<div style="border-radius:12px;overflow:hidden">
+
+  <!-- ══ GLOBAL HEADER RIBBON ══ -->
+  <div class="ribbon">
+    <div class="ribbon-left">
+      <div class="tz-item">
+        <div class="pulse-dot pulse-green"></div>
+        <span class="tz-city">NY</span>
+        <span class="tz-time open" id="nyTime">--:--</span>
+      </div>
+      <div class="tz-item">
+        <div class="pulse-dot pulse-green"></div>
+        <span class="tz-city">LON</span>
+        <span class="tz-time" id="lonTime">--:--</span>
+      </div>
+      <div class="tz-item">
+        <div class="pulse-dot pulse-amber"></div>
+        <span class="tz-city">TLV</span>
+        <span class="tz-time" id="tlvTime">--:--</span>
+      </div>
+    </div>
+    <div class="ribbon-div"></div>
+    <div class="ribbon-right">
+      <div class="fx-item">
+        <div class="pulse-dot pulse-green"></div>
+        <span class="fx-pair">USD/EUR</span>
+        <span class="fx-rate" id="usdeur">1.0824</span>
+        <span class="fx-chg fx-up" id="usdeurChg">▲0.12%</span>
+      </div>
+      <div class="fx-item">
+        <div class="pulse-dot pulse-green"></div>
+        <span class="fx-pair">USD/GBP</span>
+        <span class="fx-rate" id="usdgbp">0.7891</span>
+        <span class="fx-chg fx-dn" id="usdgbpChg">▼0.08%</span>
+      </div>
+      <div class="fx-item">
+        <div class="pulse-dot pulse-amber"></div>
+        <span class="fx-pair">USD/ILS</span>
+        <span class="fx-rate" id="usdils">3.7120</span>
+        <span class="fx-chg fx-up" id="usdilsChg">▲0.05%</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- ══ DROS HYPERSCALER DASHBOARD ══ -->
+  <div class="mer">
+
+    <div class="topbar">
+      <div class="logo">
+        <div class="logo-main"><em>DROS</em> Hyperscaler Externalities Dashboard 2026</div>
+        <div class="logo-tag">AI Hyperscaler Externalities Telemetry · ETHOS‑Aligned</div>
+      </div>
+      <div class="tpills">
+        <span class="tp live">● Live</span>
+        <span class="tp danger">⚠ 2 critical externalities</span>
+        <span class="tp">Hyperscaler Ops · CIO</span>
+        <span class="tp action" onclick="sendPrompt('Show DROS Hyperscaler Externalities settings — telemetry sources, alert thresholds, governance policies ↗')">Settings ↗</span>
+      </div>
+    </div>
+
+    <div class="r1">
+      <div class="card hero">
+        <div class="cl orange"><span>AI Data Center Stress Index</span><div class="ldot r"></div></div>
+        <div class="gauge-wrap">
+          <div><div class="g-num">82</div><div class="g-sub">/ 100 · HIGH LOAD</div></div>
+          <div class="g-right">
+            <div class="g-bar">
+              <div class="g-fill" style="width:100%"></div>
+              <div class="g-tick" style="left:50%"></div>
+              <div class="g-tick" style="left:75%"></div>
+            </div>
+            <div class="g-labels"><span>Stable</span><span>Neutral</span><span>Elevated</span><span>Crisis</span></div>
+          </div>
+        </div>
+        <div class="regime">BEARISH · EXTERNALITY SPIKE RISK · ACT NOW</div>
+        <div style="margin-top:10px">
+          <div class="sr"><span class="sn">Thermal load</span><span class="sv dn">Hot aisles ↑</span></div>
+          <div class="sr"><span class="sn">Grid strain</span><span class="sv dn">Peak LMP ↑</span></div>
+          <div class="sr"><span class="sn">Inference throughput</span><span class="sv up">+24% vs baseline</span></div>
+          <div class="sr"><span class="sn">Cooling margin</span><span class="sv dn">N+1 at risk ●</span></div>
+          <div class="sr"><span class="sn">Cyber noise</span><span class="sv wu">East region ↑</span></div>
+        </div>
+      </div>
+
+      <div class="card amber">
+        <div class="cl amber"><span>Power‑Cost Spread · LMP</span></div>
+        <div class="hero-num">$42.18</div>
+        <div class="hero-sub">Peak vs off‑peak · $/MWh · real‑time</div>
+        <div class="hero-chg dn">▲ +$8.40 vs 30‑day avg</div>
+        <div class="mini-bars" id="crackBars"></div>
+        <div style="display:flex;justify-content:space-between;font-size:8px;color:#5a6a7e;margin-top:2px"><span>30d ago</span><span>Today</span></div>
+        <div style="margin-top:8px">
+          <div class="sr"><span class="sn">52‑week range</span><span class="sv wu">$28 – $58</span></div>
+          <div class="sr"><span class="sn">Trend</span><span class="sv dn">Widening ↑</span></div>
+          <div class="sr"><span class="sn">Signal</span><span class="sv dn" style="background:rgba(255,70,70,0.12);padding:1px 8px;border-radius:4px">SHIFT LOAD NOW</span></div>
+        </div>
+      </div>
+
+      <div class="card teal">
+        <div class="cl green"><span>Redundancy coverage</span></div>
+        <div class="hedge-row">
+          <span class="hl">Current</span>
+          <div class="ht"><div class="hf" style="width:45%;background:#5a6a7e"></div></div>
+          <span class="hp">45%</span>
+        </div>
+        <div class="hedge-row">
+          <span class="hl">Recommended</span>
+          <div class="ht"><div class="hf" style="width:65%;background:#20DC82"></div></div>
+          <span class="hp wu">65% ↑</span>
+        </div>
+        <div class="hedge-row">
+          <span class="hl">Optimal</span>
+          <div class="ht"><div class="hf" style="width:75%;background:#50A0FF"></div></div>
+          <span class="hp">75%</span>
+        </div>
+        <div class="action-box">
+          <div class="action-lbl">Recommended action</div>
+          <div class="action-txt">Add N+1 UPS coverage · cooling buffer · cross‑region failover</div>
+        </div>
+        <div style="margin-top:6px;padding:6px 9px;background:rgba(255,70,70,0.07);border-radius:7px;border:0.5px solid rgba(255,70,70,0.2)">
+          <div style="font-size:10px;color:#FF4646;font-weight:700">$4.0M externality exposure if no action</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="r2">
+      <div class="card blue">
+        <div class="cl blue"><span>7‑day heat / load forecast</span></div>
+        <div class="hero-num" style="font-size:17px">72% <span style="font-size:11px;color:#FF4646">→ 88%</span></div>
+        <div class="hero-sub">Thermal + compute load · 7‑day est.</div>
+        <div style="display:flex;gap:5px;margin-top:8px;flex-wrap:wrap">
+          <span style="font-size:9px;padding:2px 7px;border-radius:20px;background:rgba(32,220,130,0.1);color:#20DC82;border:0.5px solid rgba(32,220,130,0.3)">Bull 68%</span>
+          <span style="font-size:9px;padding:2px 7px;border-radius:20px;background:rgba(250,180,40,0.08);color:#FAB428;border:0.5px solid rgba(250,180,40,0.25)">Base 88%</span>
+          <span style="font-size:9px;padding:2px 7px;border-radius:20px;background:rgba(255,70,70,0.08);color:#FF4646;border:0.5px solid rgba(255,70,70,0.25)">Bear 93%</span>
+        </div>
+      </div>
+
+      <div class="card danger">
+        <div class="cl red"><span>Active externality alerts</span><div class="ldot r"></div></div>
+        <div class="alert-item">
+          <div class="adot" style="background:#FF4646"></div>
+          <div class="at"><strong>Hot aisle in Region‑1</strong>Thermal threshold breached · cooling buffer at risk</div>
+        </div>
+        <div class="alert-item">
+          <div class="adot" style="background:#FAB428"></div>
+          <div class="at"><strong>Grid LMP spike +12%</strong>Peak pricing window · shift workloads off‑peak</div>
+        </div>
+        <div class="alert-item">
+          <div class="adot" style="background:#20DC82"></div>
+          <div class="at"><strong>Cyber noise +10.4% WoW</strong>Elevated anomaly rate · monitor ingress/egress</div>
+        </div>
+      </div>
+
+      <div class="card purple">
+        <div class="cl purple"><span>Resilience cost avoidance</span></div>
+        <div class="hero-num up" style="font-size:22px">$2.1M</div>
+        <div class="hero-sub">saved vs unmanaged externalities · today</div>
+        <div style="margin-top:8px">
+          <div class="sr"><span class="sn">Q2 projection</span><span class="sv up">$8.4M</span></div>
+          <div class="sr"><span class="sn">Max exposure</span><span class="sv dn">$7.0M</span></div>
+          <div class="sr"><span class="sn">Resilience premium</span><span class="sv wu">$1.2M</span></div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="cl gray"><span>Telemetry sources</span><span style="color:#20DC82;font-size:8px;font-weight:700">MVP = $0</span></div>
+        <div class="sr"><span class="sn">DCIM / BMS</span><span class="src-badge free">Free</span></div>
+        <div class="sr"><span class="sn">Grid LMP feeds</span><span class="src-badge free">Free</span></div>
+        <div class="sr"><span class="sn">Cooling + thermal sensors</span><span class="src-badge free">Free</span></div>
+        <div class="sr"><span class="sn">Syslog + SIEM</span><span class="src-badge free">Free</span></div>
+        <div class="sr"><span class="sn">Commercial power data</span><span class="src-badge paid">Later</span></div>
+      </div>
+    </div>
+
+    <div class="r3">
+      <div class="card purple">
+        <div class="cl purple"><span>Externality stress simulator</span></div>
+        <div class="wi-in">
+          <input type="text" value="Heatwave 14 days + grid LMP +15% + inference demand +20%" />
+          <button class="wi-run" onclick="sendPrompt('Run DROS externality stress scenario: heatwave 14 days + LMP +15% + inference +20% — show full impact, resilience actions, cost avoidance ↗')">Run ↗</button>
+        </div>
+        <div class="wi-g">
+          <div class="wi-t"><div class="wi-v dn">88%</div><div class="wi-l">Projected load / capacity</div></div>
+          <div class="wi-t"><div class="wi-v dn">$11.2M</div><div class="wi-l">Total externality exposure</div></div>
+          <div class="wi-t"><div class="wi-v up">$6.8M</div><div class="wi-l">Saved with 75% resilience</div></div>
+          <div class="wi-t"><div class="wi-v wu">80% coverage</div><div class="wi-l">Recommended action</div></div>
+        </div>
+      </div>
+
+      <div class="card amber">
+        <div class="cl amber"><span>Resilience budget builder</span></div>
+        <div class="fwd-row"><span class="fn">Monthly compute load</span><span class="fv wu">45M kWh equivalent</span></div>
+        <div class="fwd-row"><span class="fn">Annual externality budget</span><span class="fv">$1.53B</span></div>
+        <div class="fwd-row"><span class="fn">50% resilience</span><span class="fv up">$1.41B (−$120M)</span></div>
+        <div class="fwd-row"><span class="fn">75% resilience</span><span class="fv up">$1.38B (−$150M)</span></div>
+        <div class="fwd-row"><span class="fn">Unmanaged worst case</span><span class="fv dn">$1.68B (+$150M)</span></div>
+        <div style="margin-top:7px;padding:5px 8px;border-radius:6px;background:rgba(250,180,40,0.06);border:0.5px solid rgba(250,180,40,0.18);font-size:9px;color:#5a6a7e">CIO‑ready report · auto‑generated · full audit trail</div>
+      </div>
+    </div>
+
+    <!-- ══ NEW DROS MODULE ROWS (4‑CARD LAYOUT) ══ -->
+    <div class="r4">
+      <div class="card teal">
+        <div class="cl green"><span>ETHOS operator guidance</span></div>
+        <div class="hero-sub">Human‑primacy · override visibility · explanation pairs</div>
+        <div style="margin-top:8px">
+          <div class="sr"><span class="sn">Operator overrides</span><span class="sv up">Visible · logged</span></div>
+          <div class="sr"><span class="sn">AI suggestions</span><span class="sv wu">Context‑bound</span></div>
+          <div class="sr"><span class="sn">ETHOS compliance</span><span class="sv up">Aligned</span></div>
+        </div>
+      </div>
+
+      <div class="card blue">
+        <div class="cl blue"><span>Time‑delta advantage</span></div>
+        <div class="hero-num" style="font-size:18px">+14 min</div>
+        <div class="hero-sub">DROS vs AI detection lead time</div>
+        <div style="margin-top:8px">
+          <div class="sr"><span class="sn">Last regime shift</span><span class="sv up">DROS first</span></div>
+          <div class="sr"><span class="sn">Average lead</span><span class="sv wu">+9–18 min</span></div>
+          <div class="sr"><span class="sn">Missed events</span><span class="sv dn">0 recorded</span></div>
+        </div>
+      </div>
+
+      <div class="card purple">
+        <div class="cl purple"><span>Deterministic governance status</span></div>
+        <div class="hero-sub">Drift detection · recursion lockout · hallucination suppression</div>
+        <div style="margin-top:8px">
+          <div class="sr"><span class="sn">Model drift</span><span class="sv dn">Contained</span></div>
+          <div class="sr"><span class="sn">Recursion guard</span><span class="sv up">Active</span></div>
+          <div class="sr"><span class="sn">Hallucination risk</span><span class="sv wu">Low</span></div>
+        </div>
+      </div>
+
+      <div class="card amber">
+        <div class="cl amber"><span>Externality risk ledger</span></div>
+        <div class="hero-sub">Heat · power · cyber · cooling · water · supply chain</div>
+        <div style="margin-top:8px">
+          <div class="sr"><span class="sn">Thermal risk</span><span class="sv dn">Elevated</span></div>
+          <div class="sr"><span class="sn">Grid pricing risk</span><span class="sv dn">High</span></div>
+          <div class="sr"><span class="sn">Cyber risk</span><span class="sv wu">Moderate</span></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="r5">
+      <div class="card danger">
+        <div class="cl red"><span>Node‑level thermal map</span></div>
+        <div class="hero-sub">Rack‑level heat signatures · hotspot detection</div>
+        <div style="margin-top:8px">
+          <div class="sr"><span class="sn">Hot racks</span><span class="sv dn">3 / 48</span></div>
+          <div class="sr"><span class="sn">Cooling buffer</span><span class="sv wu">N+1 at edge</span></div>
+          <div class="sr"><span class="sn">Action</span><span class="sv up">Rebalance workloads</span></div>
+        </div>
+      </div>
+
+      <div class="card teal">
+        <div class="cl green"><span>Power‑cost arbitrage indicator</span></div>
+        <div class="hero-sub">Real‑time LMP spreads · workload shift recommendations</div>
+        <div style="margin-top:8px">
+          <div class="sr"><span class="sn">Current spread</span><span class="sv dn">$42.18 / MWh</span></div>
+          <div class="sr"><span class="sn">Shift potential</span><span class="sv up">$8.4M saved</span></div>
+          <div class="sr"><span class="sn">Recommended window</span><span class="sv wu">Off‑peak 02:00–05:00</span></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="modal-overlay">
+      <div class="modal">
+        <div class="mhdr">
+          <div>
+            <div class="mtitle">Execute resilience action — high externality window</div>
+            <div class="mbadge">CRITICAL · 4HR WINDOW</div>
+          </div>
+          <div class="mx">✕</div>
+        </div>
+        <div class="mg">
+          <div class="mt"><div class="mv dn">$0.18/gal eq.</div><div class="ml">Est. externality impact</div></div>
+          <div class="mt"><div class="mv dn">$4.0M</div><div class="ml">Exposure if no action</div></div>
+          <div class="mt"><div class="mv wu">4 hrs</div><div class="ml">Decision window</div></div>
+        </div>
+        <div class="mbar-wrap">
+          <div class="mbar-lbl"><span>Coverage after recommended action</span><span class="up" style="font-weight:700">65%</span></div>
+          <div class="mbar-track"><div class="mbar-fill" style="width:65%;background:#20DC82"></div></div>
+        </div>
+        <div class="mbar-wrap">
+          <div class="mbar-lbl"><span>AI Data Center Stress Index</span><span class="dn" style="font-weight:700">82 / 100</span></div>
+          <div class="mbar-track"><div class="mbar-fill" style="width:82%;background:linear-gradient(90deg,#20DC82,#FAB428,#FF4646)"></div></div>
+        </div>
+        <div class="mbtns">
+          <div class="mbtn">Dismiss</div>
+          <div class="mbtn">Save scenario</div>
+          <div class="mbtn sec" onclick="sendPrompt('Generate CIO resilience report — high externality window, 65% coverage, $4M cost avoidance ↗')">CIO report ↗</div>
+          <div class="mbtn primary" onclick="sendPrompt('Execute resilience action: shift workloads off‑peak, increase cooling buffer, adjust UPS coverage — walk me through execution steps ↗')">Execute action ↗</div>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</div>
+
+<script>
+function pad(n){return String(n).padStart(2,'0')}
+
+function updateClocks(){
+  const now=new Date();
+  const ny=new Date(now.toLocaleString('en-US',{timeZone:'America/New_York'}));
+  const lon=new Date(now.toLocaleString('en-US',{timeZone:'Europe/London'}));
+  const tlv=new Date(now.toLocaleString('en-US',{timeZone:'Asia/Jerusalem'}));
+
+  const fmt=d=>pad(d.getHours())+':'+pad(d.getMinutes());
+  document.getElementById('nyTime').textContent=fmt(ny);
+  document.getElementById('lonTime').textContent=fmt(lon);
+  document.getElementById('tlvTime').textContent=fmt(tlv);
+
+  const nyH=ny.getHours()+ny.getMinutes()/60;
+  const lonH=lon.getHours()+lon.getMinutes()/60;
+  const day=ny.getDay();
+  const isWeekday=day>=1&&day<=5;
+
+  document.getElementById('nyTime').className='tz-time '+(isWeekday&&nyH>=9.5&&nyH<16?'open':'closed');
+  document.getElementById('lonTime').className='tz-time '+(isWeekday&&lonH>=8&&lonH<16.5?'open':'closed');
+  document.getElementById('tlvTime').className='tz-time';
+}
+
+function updateFX(){
+  const base={usdeur:1.0824,usdgbp:0.7891,usdils:3.7120};
+  const jitter=()=>(Math.random()-.5)*.0008;
+  ['usdeur','usdgbp','usdils'].forEach(k=>{
+    const prev=parseFloat(document.getElementById(k).textContent);
+    const nv=(prev+jitter());
+    const chgPct=((nv-base[k])/base[k]*100);
+    const chgEl=document.getElementById(k+'Chg');
+    document.getElementById(k).textContent=nv.toFixed(4);
+    const isUp=chgPct>=0;
+    chgEl.textContent=(isUp?'▲':'▼')+Math.abs(chgPct).toFixed(2)+'%';
+    chgEl.className='fx-chg '+(isUp?'fx-up':'fx-dn');
+  });
+}
+
+const crack=[28,31,29,33,35,32,37,36,39,38,40,41,42.18];
+const mn=Math.min(...crack),mx=Math.max(...crack);
+const w=document.getElementById('crackBars');
+if(w){crack.forEach((v,i)=>{
+  const d=document.createElement('div');d.className='mb';
+  const h=Math.round(5+(v-mn)/(mx-mn)*25);
+  const pct=i/(crack.length-1);
+  const r=Math.round(32+pct*218),g=Math.round(220-pct*150),b=130-Math.round(pct*130);
+  d.style.cssText=`height:${h}px;background:rgba(${r},${g},${b},.8)`;
+  w.appendChild(d);
+});}
+
+updateClocks();
+updateFX();
+setInterval(updateClocks,30000);
+setInterval(updateFX,45000);
+</script>
